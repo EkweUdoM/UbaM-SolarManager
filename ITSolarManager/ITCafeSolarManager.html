@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🪫 ITCafe Solar Optimizer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a0a; 
+            color: #00ff41; 
+            font-family: 'Courier New', monospace; 
+            padding: 20px; 
+            min-height: 100vh;
+        }
+        .header { text-align: center; margin-bottom: 30px; }
+        .status { font-size: 2.5em; text-align: center; margin: 20px 0; padding: 20px; border: 2px solid #00ff41; border-radius: 10px; }
+        .green { background: rgba(0,255,65,0.1); border-color: #00ff41; }
+        .yellow { background: rgba(255,255,0,0.1); border-color: #ffff00; color: #ffff00; }
+        .red { background: rgba(255,0,0,0.1); border-color: #ff0000; color: #ff0000; }
+        .schedule { background: #1a1a1a; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        button { 
+            background: #00ff41; color: #000; padding: 15px 30px; 
+            border: none; border-radius: 5px; font-size: 1.1em; 
+            cursor: pointer; font-family: inherit;
+        }
+        button:hover { background: #00cc33; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🪫 ITCafe Solar Optimizer</h1>
+        <p>Lagos Power Prediction | Ekwe'Udo'M Engineering</p>
+    </div>
+    
+    <div id="weather-status" class="status">Weather: Loading...</div>
+    <div id="power-status" class="status">10AM-5PM: CHECKING</div>
+    
+    <div class="schedule">
+        <label><input type="checkbox" id="itcafe-toggle" checked> ITCafe 10AM-5PM Mode</label>
+        <div id="schedule-advice">Toggle ON for work hour optimization</div>
+    </div>
+    
+    <div style="text-align: center;">
+        <button onclick="updateStatus()">🌤️ Refresh Forecast</button>
+    </div>
+
+    <script>
+        function updateStatus() {
+            // Simulated Lagos weather (replace with real API later)
+            const rainChance = Math.floor(Math.random() * 80);
+            const hour = new Date().getHours();
+            
+            const statusDiv = document.getElementById('power-status');
+            const weatherDiv = document.getElementById('weather-status');
+            const toggle = document.getElementById('itcafe-toggle');
+            
+            weatherDiv.textContent = `Rain Chance: ${rainChance}%`;
+            
+            if (rainChance < 30) {
+                statusDiv.textContent = "✅ SOLAR FULL: 10AM-5PM ✓ 7hrs continuous";
+                statusDiv.className = "status green";
+                document.getElementById('schedule-advice').textContent = "No charging needed today";
+            } else if (rainChance < 60) {
+                statusDiv.textContent = "⚠️ SOLAR BURSTS: 10-12PM, 1-3PM, 3-5PM ✓ ~6hrs total";
+                statusDiv.className = "status yellow";
+                document.getElementById('schedule-advice').textContent = "Battery gap: 12-1PM";
+            } else {
+                statusDiv.textContent = "❌ BATTERY MODE - CHARGE NOW";
+                statusDiv.className = "status red";
+                document.getElementById('schedule-advice').textContent = "Charge recs: 7-10AM, 5-8PM";
+            }
+        }
+        
+        // Initial load
+        updateStatus();
+        setInterval(updateStatus, 600000); // Auto refresh every 10 minutes
+    </script>
+</body>
+</html>
